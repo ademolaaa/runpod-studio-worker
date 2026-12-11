@@ -1,6 +1,6 @@
 # RunPod Serverless GPU Worker: MuseTalk 1.5 Native 1080p Lip-Sync on RTX 4090
 # Build directly via RunPod GitHub integration (no local GPU/Docker required).
-FROM pytorch/pytorch:2.0.1-cuda11.8-cudnn8-runtime
+FROM runpod/pytorch:2.1.0-py3.10-cuda11.8.0-devel-ubuntu22.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
