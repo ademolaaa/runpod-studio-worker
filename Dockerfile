@@ -43,12 +43,12 @@ RUN pip install --no-cache-dir \
     omegaconf \
     requests
 
-# 4. Install MMLab stack with prebuilt CUDA 11.8 / PyTorch 2.0 wheels
+# 4. Install MMLab stack with prebuilt CUDA 11.8 / PyTorch 2.1 wheels (zero compilation)
 RUN pip install --no-cache-dir -U openmim && \
     mim install mmengine && \
-    mim install "mmcv==2.0.1" && \
-    mim install "mmdet==3.1.0" && \
-    mim install "mmpose==1.1.0" && \
+    pip install --no-cache-dir mmcv==2.1.0 -f https://download.openmmlab.com/mmcv/dist/cu118/torch2.1.0/index.html && \
+    mim install "mmdet==3.2.0" && \
+    mim install "mmpose==1.2.0" && \
     pip install --no-cache-dir numpy==1.23.5
 
 # 5. Install RunPod Serverless SDK and worker helpers
